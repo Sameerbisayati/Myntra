@@ -4,6 +4,25 @@
   font-family: Assistant,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
   box-sizing: border-box;
 }
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root > footer {
+  margin-top: auto;
+  width: 100%;
+}
+
 header {
   display: flex;
   background-color: #ffffff;
@@ -377,8 +396,8 @@ a.action_container:link {
 }
 
 .spinner {
-margin-left: 500px;
-margin-top: 50px;
+margin-left: 700px;
+margin-top: 100px;
 }
 
 .success{
@@ -387,4 +406,389 @@ margin-top: 50px;
 .danger{
   margin-left: 10px;
   width: 30px;
+}
+
+
+/* Responsive layout improvements */
+
+img {
+  max-width: 100%;
+}
+
+.main-header {
+  width: 100%;
+  padding: 0 4%;
+  gap: 15px;
+}
+
+.logo_container {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+.action_bar {
+  margin-right: 0;
+  min-width: auto;
+  gap: 25px;
+}
+
+.action_container {
+  position: relative;
+  cursor: pointer;
+  color: #282c3f;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.action_name {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.bag-action .bag-item-count {
+  position: absolute;
+  top: -7px;
+  right: -10px;
+  left: auto;
+  height: 18px;
+  min-width: 18px;
+  padding: 0 5px;
+  line-height: 18px;
+}
+
+/* Product grid */
+
+.items-container,
+.category-items {
+  width: 90%;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px 18px;
+}
+
+.item-container {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.item-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.item-name,
+.company-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-name {
+  white-space: nowrap;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  white-space: normal;
+}
+
+.original-price,
+.discount {
+  margin-left: 0;
+}
+
+.item-container button {
+  cursor: pointer;
+}
+
+/* Footer */
+
+.footer_container {
+  flex-wrap: wrap;
+  gap: 35px;
+  padding: 35px 5%;
+}
+
+.footer_column {
+  min-width: 180px;
+}
+
+/* Shopping bag */
+
+.bag-page {
+  width: 85%;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.bag-items-container {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  display: block;
+}
+
+.bag-summary {
+  flex: 0 0 32%;
+  width: auto;
+  display: block;
+  padding: 24px 0 0;
+}
+
+/* Tablet */
+
+@media screen and (max-width: 1024px) {
+  .main-header {
+    padding: 0 2%;
+    gap: 10px;
+  }
+
+  .nav_bar {
+    min-width: 0;
+    flex: 1;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .nav_bar a {
+    font-size: 11px;
+  }
+
+  .action_bar {
+    gap: 15px;
+  }
+
+  .items-container,
+  .category-items {
+    width: 92%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+
+  .bag-page {
+    width: 92%;
+  }
+}
+
+
+
+/* Mobile */
+
+@media screen and (max-width: 768px) {
+  .main-header {
+    height: auto;
+    min-height: 65px;
+    padding: 12px 4%;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .myntra_home {
+    height: 36px;
+  }
+
+  .action_bar {
+    gap: 20px;
+    min-width: auto;
+    margin: 0;
+  }
+
+  .action_container {
+    font-size: 18px;
+  }
+
+  .action_name {
+    font-size: 10px;
+    margin-top: 3px;
+  }
+
+  .nav_bar {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 25px;
+    scrollbar-width: none;
+  }
+
+  .nav_bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav_bar a {
+    flex-shrink: 0;
+    font-size: 12px;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav_bar a:hover {
+    border-bottom: 2px solid #f54e77;
+  }
+
+  .items-container,
+  .category-items {
+    width: 94%;
+    margin: 25px auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
+  .item-container {
+    width: 100%;
+  }
+
+  .company-name {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  .item-name {
+    font-size: 12px;
+  }
+
+  .price {
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .current-price {
+    font-size: 13px;
+  }
+
+  .original-price,
+  .discount {
+    font-size: 10px;
+  }
+
+  .category_heading {
+    font-size: 1.2em;
+    margin: 30px 15px 10px;
+  }
+
+  .banner_container {
+    margin: 20px 0;
+  }
+
+  .bag-page {
+    width: 94%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bag-items-container {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #eaeaec;
+    padding: 20px 0;
+  }
+
+  .bag-summary {
+    width: 100%;
+    flex: auto;
+    padding: 15px 0 25px;
+  }
+
+  .footer_container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 15px;
+    padding: 30px 5%;
+  }
+
+  .footer_column {
+    min-width: 0;
+  }
+
+  .footer_column h3 {
+    font-size: 12px;
+    margin-bottom: 15px;
+  }
+
+  .footer_column a {
+    font-size: 13px;
+  }
+
+  .copyright {
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .spinner {
+    margin: 40px auto;
+    display: block;
+  }
+}
+
+/* Small mobile */
+
+@media screen and (max-width: 400px) {
+  .main-header {
+    padding: 10px 3%;
+  }
+
+  .myntra_home {
+    height: 30px;
+  }
+
+  .action_bar {
+    gap: 13px;
+  }
+
+  .action_container {
+    font-size: 16px;
+  }
+
+  .action_name {
+    font-size: 9px;
+  }
+
+  .items-container,
+  .category-items {
+    width: 96%;
+    gap: 18px 8px;
+  }
+
+  .item-name {
+    font-size: 11px;
+  }
+
+  .current-price {
+    font-size: 12px;
+  }
+
+  .original-price,
+  .discount {
+    font-size: 9px;
+  }
+
+  .footer_container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bag-item-container {
+    padding: 10px;
+  }
+
+  .item-left-part {
+    width: 90px;
+    height: 125px;
+  }
+
+  .item-right-part {
+    min-height: 125px;
+    margin-left: 90px;
+  }
 }

@@ -16,8 +16,8 @@ function Bag() {
     <> 
 
     <main>
-      <div class="bag-page">
-        <div class="bag-items-container">
+      <div className="bag-page">
+        <div className="bag-items-container">
           {finalItems.map((item)=>
           <BagItem item={item}/>
           )}

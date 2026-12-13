@@ -6,7 +6,7 @@ let items=useSelector((store=>store.items))
 
   return (
     <div>
-      <div class="items-container">
+      <div className="items-container">
         {items.map((item)=>(
           <HomeItem key={item.id} item={item}/>
 
