@@ -1,43 +1,42 @@
-import React from 'react'
-import {useSelector,useDispatch} from 'react-redux'
+
+import { useSelector, useDispatch } from 'react-redux'
 import { fetchingActions } from '../store/fetching'
 import { itemsActions } from '../store/itemsSlice'
 import { useEffect } from 'react'
 
+function FetchingItem() {
+  const fetchingDone = useSelector((store) => store.fetching.fetchingDone)
+  const dispatch = useDispatch()
 
-function fetchingItem() {
-    let fetching=useSelector((store)=>store.fetching)
-    let dispatch=useDispatch()
+  useEffect(() => {
+    if (fetchingDone) return
 
-useEffect(() => {
-  if(fetching.fetchingDone) return;
- 
-  let controller=new AbortController()
-  let signal=controller.signal
+    const controller = new AbortController()
 
-  dispatch(fetchingActions.fetchStarted())
-  fetch("http://localhost:8080/items",{signal})
-  .then((res)=>res.json())
-  .then(({items})=>{
-  dispatch(fetchingActions.fetchingDone());
-dispatch(fetchingActions.markfetchDone());
-  dispatch(itemsActions.addInitialItem(items))
-  })
+    dispatch(fetchingActions.fetchStarted())
 
+    fetch(`${import.meta.env.VITE_API_URL}/items`, {
+      signal: controller.signal
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to fetch products')
+        return res.json()
+      })
+      .then(({ items }) => {
+        dispatch(itemsActions.addInitialItem(items))
+        dispatch(fetchingActions.fetchingDone())
+        dispatch(fetchingActions.markfetchDone())
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') {
+          console.error('Product fetching error:', error)
+        }
+      })
 
-  return () => {
-    controller.abort()
-  }
-}, [fetching])
+    return () => controller.abort()
+  }, [fetchingDone, dispatch])
 
-
-
-
-  return (
-    <>
-
-    </>
-  )
+  return null
 }
 
-export default fetchingItem
+export default FetchingItem
